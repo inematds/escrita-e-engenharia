@@ -150,7 +150,7 @@
   td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
   th{font-family:Sora;font-size:.8rem;color:var(--mut);font-weight:600}
   .tblwrap{overflow-x:auto}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -192,7 +192,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">In short</span>
+  <span class="kicker chip">What this toolkit is for</span>
   <p>This toolkit teaches you to write requests for AI (the “prompt”) in a way that makes the AI <strong>prove</strong> what it did instead of just saying “done.” It includes 8 writing techniques anyone can use with ChatGPT, Claude, or Gemini, and 9 engineering solutions for people building AI agents and apps. You get a copyable request template, exercises, a scorer that rates your request from 0 to 8, and Python code for the solutions. Just read the techniques to use them; the scorer and code require Python 3.</p>
   <figure class="bigfig"><img src="../assets/banner-grade-en.jpg" alt="The toolkit's 6 main points: proof, done only after checking, where it usually goes wrong, receipt, outside text is not an instruction, end-to-end check" loading="lazy"></figure>
   <div style="position:relative;padding-top:56.25%;margin-top:22px;border-radius:16px;overflow:hidden;border:1px solid var(--line)"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/UpVrAp4B9oo" title="Video: prompt with proof — your AI only says done after proving it" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p style="text-align:center;margin-top:10px">The kit in 2 min 14 s (video in Portuguese). <a href="https://youtube.com/shorts/k9x2c4XKcnk">Short version</a></p>
@@ -406,6 +406,55 @@ PROOF: run [the real test] and tell me [how many ..., how long ..., which number
     <tr><td><code>kit/recibo.py</code></td><td>“Done” only with a receipt; cost log</td><td>technique 6, solution 9</td></tr>
     <tr><td><code>skill/revisar-prompt/SKILL.md</code></td><td>Skill for Claude Code to rewrite requests with all 8 techniques</td><td>techniques 1 to 8</td></tr>
   </table></div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">How much it costs</span>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free, and the kit doesn't charge per use. You just need an AI to receive your requests, such as ChatGPT, Claude, or Gemini. If you use a paid plan, check the price on the official website. The scorer runs for free on your computer.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>It responds to the request you paste and, if you want, rewrites the request using the 8 techniques. This uses up your plan's limit.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>The scorer rates your request from 0 to 8, and the end-to-end check tests your site. They run on Python 3, without using any AI.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Copy the request template and fill in the brackets</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Optional: ask the AI to rewrite the request using the 8 techniques</td><td data-l="Who does it">🧠 your plan's AI</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model in your open session</td></tr>
+<tr><td data-l="Step">Check the request's score, from 0 to 8</td><td data-l="Who does it">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Paste the request into the chat or the agent and get the response with the proof</td><td data-l="Who does it">🧠 your plan's AI</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model in your open session</td></tr>
+<tr><td data-l="Step">For people building systems: check that the live site is correct</td><td data-l="Who does it">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">For people building agents: use the Python components in your app</td><td data-l="Who does it">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+</table></div>
+<p class="cu-n">The kit's code doesn't call any AI on its own; if you connect a paid API to your app (the <code>triagem_modelo</code> option in kit/rotas.py), it may charge per use.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">What’s in the toolkit</span>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you write requests that make the AI prove what it did, instead of settling for a “done,” and gives more safety to people building AI agents. You get everything in the list below. It's free: the request template is ready to copy into your AI chat; the scorer and the code run on your computer and require Python 3.</p>
+<div class="duas">
+<div class="bloco">
+<h3>The main pieces</h3>
+<ul class="lista sim">
+<li><div><strong>Request template</strong><span>gives you a request with the 8 techniques already in place; you replace what's in brackets and paste it into your AI.</span></div></li>
+<li><div><strong>Request scorer</strong><span>checks whether the 8 techniques are in your request, rates it from 0 to 8, and tells you what's missing. It doesn't judge whether the request is good.</span></div></li>
+<li><div><strong>Reviewer for Claude Code (in Portuguese)</strong><span>teaches Claude Code (an assistant that works in your files) to rewrite your request with the 8 techniques.</span></div></li>
+<li><div><strong>Live site check</strong><span>checks whether the site responds, whether the files are up to date, whether any secret is exposed, and whether test leftovers remain.</span></div></li>
+<li><div><strong>Message triage (rules and phrases in Portuguese)</strong><span>sorts each message by type and provides short replies and phrases to use while the person waits; for another language, swap out the words and phrases.</span></div></li>
+<li><div><strong>Block reader</strong><span>reads the AI's response in parts, replaces only the block that changed, and asks for a fix at most 2 times.</span></div></li>
+<li><div><strong>Bad data barrier</strong><span>checks the data the AI generated, fixes invalid numbers, and rejects the response when a field is missing.</span></div></li>
+<li><div><strong>Receipt and cost log</strong><span>only writes “done” when it gets a receipt, and adds up by step the costs your program records.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What's included</h3>
+<ul class="lista sim">
+<li><div><strong>Before-and-after example</strong><span>shows the same request from a bike shop in a simple version, score 0, and rewritten with the 8 techniques, score 8.</span></div></li>
+<li><div><strong>English and Spanish versions</strong><span>includes the request template in both languages; the examples are translated too, and the scorer reads all three.</span></div></li>
+<li><div><strong>Code tests</strong><span>checks with 47 automated tests whether the kit's code behaves as expected.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">

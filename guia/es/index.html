@@ -150,7 +150,7 @@
   td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
   th{font-family:Sora;font-size:.8rem;color:var(--mut);font-weight:600}
   .tblwrap{overflow-x:auto}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -192,7 +192,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">En resumen</span>
+  <span class="kicker chip">Para qué sirve este kit</span>
   <p>Este kit enseña a escribir pedidos para la IA (el «prompt») de una forma que obliga a la IA a <strong>demostrar</strong> lo que hizo, en vez de solo decir «listo». Son 8 técnicas de escritura que cualquiera puede usar en ChatGPT, Claude o Gemini, y 9 soluciones de ingeniería para quienes crean agentes y aplicaciones con IA. Incluye una plantilla de pedido para copiar, ejercicios, un evaluador que le da una puntuación de 0 a 8 a tu pedido y el código de las soluciones en Python. Para usar las técnicas basta con leer; para el evaluador y el código, solo necesitas Python 3.</p>
   <figure class="bigfig"><img src="../assets/banner-grade-es.jpg" alt="Los 6 puntos principales del kit: prueba, listo solo con verificación, dónde suele fallar, comprobante, el texto externo no es una orden y verificación de principio a fin" loading="lazy"></figure>
   <div style="position:relative;padding-top:56.25%;margin-top:22px;border-radius:16px;overflow:hidden;border:1px solid var(--line)"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/UpVrAp4B9oo" title="Video: prompt con prueba — tu IA solo dice listo después de probarlo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p style="text-align:center;margin-top:10px">El kit en 2 min 14 s (video en portugués). <a href="https://youtube.com/shorts/k9x2c4XKcnk">Versión corta (Short)</a></p>
@@ -406,6 +406,55 @@ PRUEBA: ejecuta [la prueba real] y dime [cuántos ..., cuántos segundos ..., qu
     <tr><td><code>kit/recibo.py</code></td><td>«Hecho» solo con comprobante; registro de costos</td><td>técnica 6, solución 9</td></tr>
     <tr><td><code>skill/revisar-prompt/SKILL.md</code></td><td>Skill para que Claude Code reescriba pedidos con las 8 técnicas</td><td>técnicas 1 a 8</td></tr>
   </table></div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Cuánto cuesta</span>
+<h2>Qué es gratis y qué gasta IA</h2>
+<p class="sub">La guía y el kit son gratuitos, y el kit no cobra por uso. Solo necesitas una IA que reciba los pedidos, como ChatGPT, Claude o Gemini. Si usas un plan de pago, revisa el precio en el sitio oficial. El evaluador funciona gratis en tu computadora.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Responde al pedido que pegas y, si quieres, reescribe el pedido con las 8 técnicas. Eso consume el límite de tu plan.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sin IA</h3><p>El evaluador da la puntuación de 0 a 8 y la verificación de punta a punta prueba tu sitio. Funcionan en Python 3, sin gastar IA.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td data-l="Etapa">Copiar la plantilla de pedido y completar los corchetes</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Opcional: pedirle a la IA que reescriba el pedido con las 8 técnicas</td><td data-l="Quién lo hace">🧠 IA de tu plan</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Revisar la puntuación del pedido, de 0 a 8</td><td data-l="Quién lo hace">⚙️ programa</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Pegar el pedido en el chat o en el agente y recibir la respuesta con la prueba</td><td data-l="Quién lo hace">🧠 IA de tu plan</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Para quienes crean sistemas: comprobar que el sitio en línea esté correcto</td><td data-l="Quién lo hace">⚙️ programa</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Para quienes crean agentes: usar las piezas en Python en tu aplicación</td><td data-l="Quién lo hace">⚙️ programa</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+</table></div>
+<p class="cu-n">El código del kit no llama a ninguna IA por su cuenta; si conectas una API de pago a tu aplicación (opción <code>triagem_modelo</code> en kit/rotas.py), esta puede cobrar por uso.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">Qué incluye el kit</span>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit te ayuda a escribir pedidos que le exigen pruebas a la IA, en vez de aceptar solo un «listo», y a darles más seguridad a quienes crean agentes. Para eso, recibes todo lo que está en la lista de abajo. Es gratis: la plantilla de pedido solo tienes que copiarla en tu chat de IA; el evaluador y los códigos se ejecutan en tu computadora y necesitan Python 3.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Las piezas principales</h3>
+<ul class="lista sim">
+<li><div><strong>Plantilla de pedido</strong><span>trae un pedido con las 8 técnicas ya en su lugar; cambias lo que está entre corchetes y lo pegas en tu IA.</span></div></li>
+<li><div><strong>Evaluador de pedidos</strong><span>revisa si las 8 técnicas están en tu pedido, le da una puntuación de 0 a 8 y te dice qué falta. No juzga si el pedido es bueno.</span></div></li>
+<li><div><strong>Revisor para Claude Code (en portugués)</strong><span>le enseña a Claude Code (asistente que trabaja en tus archivos) a reescribir tu pedido con las 8 técnicas.</span></div></li>
+<li><div><strong>Verificación del sitio en línea</strong><span>revisa si el sitio responde, si los archivos están actualizados, si hay algún secreto expuesto y si quedaron restos de pruebas.</span></div></li>
+<li><div><strong>Clasificación de mensajes (reglas y frases en portugués)</strong><span>separa cada mensaje por tipo y trae respuestas cortas y frases de espera; en otro idioma, cambia las palabras y frases.</span></div></li>
+<li><div><strong>Lector de bloques</strong><span>lee la respuesta de la IA por partes, cambia solo el bloque que cambió y pide una corrección como máximo 2 veces.</span></div></li>
+<li><div><strong>Barrera contra datos malos</strong><span>revisa los datos que generó la IA, corrige números inválidos y rechaza la respuesta cuando falta un campo.</span></div></li>
+<li><div><strong>Recibo y cuaderno de gastos</strong><span>solo escribe «hecho» cuando recibe un comprobante, y suma por etapa los costos que tu programa anota.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que viene incluido</h3>
+<ul class="lista sim">
+<li><div><strong>Ejemplo de antes y después</strong><span>muestra el mismo pedido de una tienda de bicicletas en versión simple, puntuación 0, y reescrito con las 8 técnicas, puntuación 8.</span></div></li>
+<li><div><strong>Versiones en inglés y español</strong><span>trae la plantilla de pedido en los dos idiomas; los ejemplos también tienen traducción, y el evaluador lee los tres.</span></div></li>
+<li><div><strong>Pruebas de los códigos</strong><span>comprueba con 47 pruebas automáticas si los códigos del kit se comportan como se espera.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">

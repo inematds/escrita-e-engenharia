@@ -53,6 +53,34 @@ python3 kit/preflight.py --demo --quebrar           # 1 ok, 3 falha (sale con 1)
 Modelo para copiar: [`modelos/es/prompt-modelo.md`](modelos/es/prompt-modelo.md) (también en [portugués](modelos/prompt-modelo.md) y [inglés](modelos/en/prompt-modelo.md)).
 Skill para Claude Code: `cp -r skill/revisar-prompt ~/.claude/skills/`.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y el kit no cobra por uso. Solo necesitas una IA que reciba los pedidos, como ChatGPT, Claude o Gemini. Si usas un plan de pago, revisa el precio en el sitio oficial. El evaluador funciona gratis en tu computadora.
+
+- **🧠 IA:** Responde al pedido que pegas y, si quieres, reescribe el pedido con las 8 técnicas. Eso consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** El evaluador da la puntuación de 0 a 8 y la verificación de punta a punta prueba tu sitio. Funcionan en Python 3, sin gastar IA.
+
+## Qué incluye el kit
+
+Este kit te ayuda a escribir pedidos que le exigen pruebas a la IA, en vez de aceptar solo un «listo», y a darles más seguridad a quienes crean agentes. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Plantilla de pedido](modelos/es/prompt-modelo.md)**: trae un pedido con las 8 técnicas ya en su lugar; cambias lo que está entre corchetes y lo pegas en tu IA.
+- **[Evaluador de pedidos](kit/checar_prompt.py)**: revisa si las 8 técnicas están en tu pedido, le da una puntuación de 0 a 8 y te dice qué falta. No juzga si el pedido es bueno.
+- **[Revisor para Claude Code (en portugués)](skill/revisar-prompt/SKILL.md)**: le enseña a Claude Code (asistente que trabaja en tus archivos) a reescribir tu pedido con las 8 técnicas.
+- **[Verificación del sitio en línea](kit/preflight.py)**: revisa si el sitio responde, si los archivos están actualizados, si hay algún secreto expuesto y si quedaron restos de pruebas.
+- **[Clasificación de mensajes (reglas y frases en portugués)](kit/rotas.py)**: separa cada mensaje por tipo y trae respuestas cortas y frases de espera; en otro idioma, cambia las palabras y frases.
+- **[Lector de bloques](kit/blocos.py)**: lee la respuesta de la IA por partes, cambia solo el bloque que cambió y pide una corrección como máximo 2 veces.
+- **[Barrera contra datos malos](kit/guarda.py)**: revisa los datos que generó la IA, corrige números inválidos y rechaza la respuesta cuando falta un campo.
+- **[Recibo y cuaderno de gastos](kit/recibo.py)**: solo escribe «hecho» cuando recibe un comprobante, y suma por etapa los costos que tu programa anota.
+
+**Lo que viene incluido**
+
+- **[Ejemplo de antes y después](exemplos/es)**: muestra el mismo pedido de una tienda de bicicletas en versión simple, puntuación 0, y reescrito con las 8 técnicas, puntuación 8.
+- **[Versiones en inglés y español](modelos/es)**: trae la plantilla de pedido en los dos idiomas; los ejemplos también tienen traducción, y el evaluador lee los tres.
+- **[Pruebas de los códigos](tests/test_kit.py)**: comprueba con 47 pruebas automáticas si los códigos del kit se comportan como se espera.
+
 ## El proceso, de principio a fin
 
 | # | Paso | Comando | Quién |

@@ -53,6 +53,34 @@ python3 kit/preflight.py --demo --quebrar           # 1 ok, 3 falha (exits 1)
 Template to copy: [`modelos/en/prompt-modelo.md`](modelos/en/prompt-modelo.md) (also in [Portuguese](modelos/prompt-modelo.md) and [Spanish](modelos/es/prompt-modelo.md)).
 Claude Code skill: `cp -r skill/revisar-prompt ~/.claude/skills/`.
 
+## How much it costs
+
+The guide and the kit are free, and the kit doesn't charge per use. You just need an AI to receive your requests, such as ChatGPT, Claude, or Gemini. If you use a paid plan, check the price on the official website. The scorer runs for free on your computer.
+
+- **🧠 AI:** It responds to the request you paste and, if you want, rewrites the request using the 8 techniques. This uses up your plan's limit.
+- **⚙️ Software, no AI:** The scorer rates your request from 0 to 8, and the end-to-end check tests your site. They run on Python 3, without using any AI.
+
+## What’s in the kit
+
+This kit helps you write requests that make the AI prove what it did, instead of settling for a “done,” and gives more safety to people building AI agents. Here’s what you get:
+
+**The main pieces**
+
+- **[Request template](modelos/en/prompt-modelo.md)**: gives you a request with the 8 techniques already in place; you replace what's in brackets and paste it into your AI.
+- **[Request scorer](kit/checar_prompt.py)**: checks whether the 8 techniques are in your request, rates it from 0 to 8, and tells you what's missing. It doesn't judge whether the request is good.
+- **[Reviewer for Claude Code (in Portuguese)](skill/revisar-prompt/SKILL.md)**: teaches Claude Code (an assistant that works in your files) to rewrite your request with the 8 techniques.
+- **[Live site check](kit/preflight.py)**: checks whether the site responds, whether the files are up to date, whether any secret is exposed, and whether test leftovers remain.
+- **[Message triage (rules and phrases in Portuguese)](kit/rotas.py)**: sorts each message by type and provides short replies and phrases to use while the person waits; for another language, swap out the words and phrases.
+- **[Block reader](kit/blocos.py)**: reads the AI's response in parts, replaces only the block that changed, and asks for a fix at most 2 times.
+- **[Bad data barrier](kit/guarda.py)**: checks the data the AI generated, fixes invalid numbers, and rejects the response when a field is missing.
+- **[Receipt and cost log](kit/recibo.py)**: only writes “done” when it gets a receipt, and adds up by step the costs your program records.
+
+**What's included**
+
+- **[Before-and-after example](exemplos/en)**: shows the same request from a bike shop in a simple version, score 0, and rewritten with the 8 techniques, score 8.
+- **[English and Spanish versions](modelos/en)**: includes the request template in both languages; the examples are translated too, and the scorer reads all three.
+- **[Code tests](tests/test_kit.py)**: checks with 47 automated tests whether the kit's code behaves as expected.
+
 ## The process, from start to finish
 
 | # | Step | Command | Who |

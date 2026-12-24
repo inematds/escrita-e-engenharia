@@ -53,6 +53,34 @@ python3 kit/preflight.py --demo --quebrar           # 1 ok, 3 falha (sai 1)
 Modelo para copiar: [`modelos/prompt-modelo.md`](modelos/prompt-modelo.md) (também em [`modelos/en/`](modelos/en/prompt-modelo.md) e [`modelos/es/`](modelos/es/prompt-modelo.md)).
 Skill para o Claude Code: `cp -r skill/revisar-prompt ~/.claude/skills/`.
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e o kit não cobra por uso. Você só precisa de uma IA para receber os pedidos, como ChatGPT, Claude ou Gemini. Se usar plano pago, confira o preço no site oficial. O checador roda de graça no seu computador.
+
+- **🧠 IA:** Responde ao pedido que você cola e, se você quiser, reescreve o pedido com as 8 técnicas. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O checador dá a nota de 0 a 8 e a checagem de ponta a ponta testa seu site. Rodam em Python 3, sem gastar IA.
+
+## O que vem no kit
+
+Este kit serve para você escrever pedidos que cobram prova da IA, em vez de aceitar só um “pronto”, e para dar mais segurança a quem monta agentes. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Modelo de pedido](modelos/prompt-modelo.md)**: traz um pedido com as 8 técnicas já no lugar; você troca o que está entre colchetes e cola na sua IA.
+- **[Checador de pedidos](kit/checar_prompt.py)**: confere se as 8 técnicas estão no seu pedido, dá nota de 0 a 8 e diz o que falta. Não julga se o pedido é bom.
+- **[Revisor para o Claude Code](skill/revisar-prompt/SKILL.md)**: ensina o Claude Code (assistente que trabalha nos seus arquivos) a reescrever seu pedido com as 8 técnicas.
+- **[Checagem do site no ar](kit/preflight.py)**: confere se o site responde, se os arquivos estão atualizados, se há segredo exposto e se sobrou resto de teste.
+- **[Triagem de mensagens (regras e frases em português)](kit/rotas.py)**: separa cada mensagem por tipo e traz respostas curtas e frases de espera; em outro idioma, troque as palavras e frases.
+- **[Leitor de blocos](kit/blocos.py)**: lê a resposta da IA em partes, troca só o bloco que mudou e pede conserto no máximo 2 vezes.
+- **[Barreira contra dados ruins](kit/guarda.py)**: confere os dados que a IA gerou, corrige números inválidos e recusa a resposta quando falta um campo.
+- **[Recibo e caderno de gastos](kit/recibo.py)**: só escreve “feito” quando recebe um comprovante, e soma por etapa os custos que o seu programa anota.
+
+**O que vem junto**
+
+- **[Exemplo de antes e depois](exemplos)**: mostra o mesmo pedido de uma bicicletaria em versão simples, nota 0, e reescrito com as 8 técnicas, nota 8.
+- **[Versões em inglês e espanhol](modelos)**: traz o modelo de pedido nos dois idiomas; os exemplos também têm tradução, e o checador lê os três.
+- **[Testes dos códigos](tests/test_kit.py)**: confere com 47 testes automáticos se os códigos do kit se comportam como esperado.
+
 ## O processo, do início ao fim
 
 | # | Passo | Comando | Quem |
